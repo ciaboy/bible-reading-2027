@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-font-scale="normal">
+<html lang="zh-Hant" data-font-scale="normal" data-theme="parchment">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>教會讀經・經卷縱覽手冊｜365天歷史順序讀經（1–2 月導讀）</title>
-  <meta name="description" content="配合《365天歷史順序讀經計劃》打造的教會讀經陪伴手冊：收錄 1–2 月創世記、約伯記、出埃及記、利未記、民數記綜合導讀，內建長輩放大字體與每日進度對照。" />
+  <title>教會讀經・經卷縱覽手冊｜365天歷史順序讀經（第一季 1–3 月）</title>
+  <meta name="description" content="配合《365天歷史順序讀經計劃》打造的教會讀經陪伴手冊：收錄第一季（1–3 月，第 1–90 天）創世記、約伯記、出埃及記、利未記、民數記、詩篇、申命記、約書亞記、士師記綜合導讀，內建長輩放大字體與深色夜讀模式。" />
 
   <!-- LINE / Facebook / 社群分享預覽設定（Open Graph） -->
   <!-- 小提醒：上線取得 https://你的網址.pages.dev 後，可把下方 og:image 改為完整網址（如 https://你的網址.pages.dev/images/og-cover.jpg），LINE 抓圖最穩定 -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="zh_TW" />
   <meta property="og:site_name" content="教會讀經・經卷縱覽手冊" />
-  <meta property="og:title" content="教會讀經・經卷縱覽手冊｜365天歷史順序讀經" />
-  <meta property="og:description" content="1–2 月創世記、約伯記、出埃及記、利未記、民數記綜合導讀：長輩放大字體、每日進度對照與延伸影音。" />
+  <meta property="og:title" content="教會讀經・經卷縱覽手冊｜第一季（1–3 月）" />
+  <meta property="og:description" content="365天歷史順序讀經第一季完整導讀（共 9 卷書、第 1–90 天）：精簡閱讀版型、長輩放大字體、深色夜讀模式與每日進度對照。" />
   <meta property="og:image" content="images/og-cover.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -20,7 +20,7 @@
 
   <!-- 手機「加入主畫面」與 PWA 圖示設定 -->
   <link rel="manifest" href="manifest.webmanifest" />
-  <meta name="theme-color" content="#8C4A2F" />
+  <meta id="themeColorMeta" name="theme-color" content="#FAF7F2" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="經卷縱覽" />
@@ -29,37 +29,72 @@
 
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
-    :root {
+    /* 1. 暖紙陶土（日間預設） */
+    :root,
+    html[data-theme="parchment"] {
       --bg-paper: #FAF7F2;
+      --bg-header: rgba(250, 247, 242, 0.95);
       --bg-card: #FFFFFF;
       --bg-tint: #F3ECE1;
-      --bg-sage: #EDF3EE;
-      --border-warm: #E5DDD0;
-      --border-sage: #C8D7CB;
+      --bg-soft: #FAF7F2;
+      --bg-highlight: #F6EFE4;
+      --bg-helper: #EDF3EE;
+      --border-main: #E5DDD0;
+      --border-strong: #DCD2C2;
+      --border-soft: #EFE8DC;
+      --border-helper: #C3D5C6;
       --ink-primary: #2B2520;
+      --ink-body: #3E3730;
       --ink-secondary: #5C5248;
-      --accent-terra: #8C4A2F;
-      --accent-terra-dark: #6F3821;
-      --accent-sage: #3F5B47;
-      --accent-gold: #B07D3C;
+      --ink-muted: #7D7165;
+      --ink-helper: #263B2C;
+      --ink-helper-body: #2F4134;
+      --accent: #8C4A2F;
+      --accent-dark: #6F3821;
+      --accent-soft: rgba(140, 74, 47, 0.12);
+      --accent-on: #FFFFFF;
+      --sage: #3F5B47;
+      --sage-soft: #E8F0E9;
+      --kw-bg: #F1E8DA;
+      --kw-text: #6F3821;
+    }
+
+    /* 2. 深色夜讀（暖炭灰夜間護眼模式） */
+    html[data-theme="night"] {
+      --bg-paper: #1B1917;
+      --bg-header: rgba(27, 25, 23, 0.95);
+      --bg-card: #25221F;
+      --bg-tint: #322D28;
+      --bg-soft: #2B2723;
+      --bg-highlight: #312B24;
+      --bg-helper: #212D26;
+      --border-main: #3B352F;
+      --border-strong: #4A433B;
+      --border-soft: #312C27;
+      --border-helper: #3A5244;
+      --ink-primary: #F2ECE4;
+      --ink-body: #DED5C9;
+      --ink-secondary: #C1B6A8;
+      --ink-muted: #9E9284;
+      --ink-helper: #B9DFC6;
+      --ink-helper-body: #D2E8D9;
+      --accent: #D68A59;
+      --accent-dark: #E49E70;
+      --accent-soft: rgba(214, 138, 89, 0.18);
+      --accent-on: #1B1917;
+      --sage: #6FA883;
+      --sage-soft: rgba(111, 168, 131, 0.18);
+      --kw-bg: #352E27;
+      --kw-text: #E6AD84;
     }
 
     html {
       font-size: 17px;
       transition: font-size 0.15s ease;
     }
-
-    html[data-font-scale="normal"] {
-      font-size: 17px;
-    }
-
-    html[data-font-scale="large"] {
-      font-size: 20px;
-    }
-
-    html[data-font-scale="xlarge"] {
-      font-size: 23px;
-    }
+    html[data-font-scale="normal"] { font-size: 17px; }
+    html[data-font-scale="large"]  { font-size: 20px; }
+    html[data-font-scale="xlarge"] { font-size: 23px; }
 
     body {
       background-color: var(--bg-paper);
@@ -67,170 +102,207 @@
       font-family: "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
       line-height: 1.8;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .font-serif-tc {
       font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
     }
 
+    .site-header {
+      background-color: var(--bg-header);
+      border-bottom: 1px solid var(--border-main);
+    }
+
     .card-warm {
       background-color: var(--bg-card);
-      border: 1px solid var(--border-warm);
-      box-shadow: 0 2px 10px rgba(43, 37, 32, 0.04);
+      border: 1px solid var(--border-main);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .helper-banner {
+      background-color: var(--bg-helper);
+      border: 1px solid var(--border-helper);
     }
 
     .day-pill,
     .font-btn,
-    .month-btn,
-    .book-tab {
-      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    .book-pill,
+    .drawer-btn,
+    .theme-toggle-btn {
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .pill-idle {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-secondary);
+    }
+    .pill-idle:hover {
+      border-color: var(--accent);
+      color: var(--ink-primary);
     }
 
     .day-pill.active,
     .font-btn.active,
-    .month-btn.active,
-    .book-tab.active {
-      background-color: var(--accent-terra);
-      color: #FFFFFF;
-      border-color: var(--accent-terra);
+    .book-pill.active {
+      background-color: var(--accent);
+      color: var(--accent-on);
+      border-color: var(--accent);
+    }
+
+    .drawer-btn.open {
+      background-color: var(--bg-tint);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .yt-btn {
+      background-color: var(--bg-soft);
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
+    }
+    .yt-btn:hover {
+      background-color: var(--accent);
+      color: var(--accent-on);
+      border-color: var(--accent);
+    }
+
+    input[type="date"] {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-primary);
+    }
+    html[data-theme="night"] input[type="date"] {
+      color-scheme: dark;
     }
   </style>
 </head>
 <body class="min-h-screen pb-16">
 
-  <!-- 頂部導覽列（常駐字體放大控制） -->
-  <header class="border-b border-[#E5DDD0] bg-[#FAF7F2]/95 sticky top-0 z-20 backdrop-blur-sm">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#8C4A2F] text-white font-serif-tc font-bold text-sm shrink-0">經</span>
-        <div>
-          <p class="text-xs tracking-wider text-[#8C4A2F] font-semibold">365天歷史順序讀經｜1–2 月綜合導讀</p>
-          <h1 class="text-base font-serif-tc font-bold text-[#2B2520] leading-tight">教會讀經・經卷縱覽手冊</h1>
+  <!-- 頂部導覽列（精簡單行＋深色夜讀切換＋常駐三段字體放大） -->
+  <header class="site-header sticky top-0 z-20 backdrop-blur-sm">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg font-serif-tc font-bold text-xs shrink-0" style="background-color: var(--accent); color: var(--accent-on);">經</span>
+        <div class="leading-tight">
+          <h1 class="text-sm sm:text-base font-serif-tc font-bold" style="color: var(--ink-primary);">教會讀經・經卷縱覽手冊</h1>
+          <p class="text-[11px] font-medium" style="color: var(--accent);">365天歷史順序讀經｜第一季（1–3 月）</p>
         </div>
       </div>
 
-      <!-- 給長輩與手機閱讀的字體放大切換器 -->
-      <div class="flex items-center gap-1.5 bg-white border border-[#DCD2C2] rounded-xl p-1 shadow-sm" role="group" aria-label="字體大小調整">
-        <span class="text-xs font-semibold text-[#6F5E4F] px-1.5 whitespace-nowrap">字體</span>
-        <button type="button" data-font="normal" class="font-btn active px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap">標準</button>
-        <button type="button" data-font="large" class="font-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-[#5C5248] hover:bg-[#F3ECE1] whitespace-nowrap">放大</button>
-        <button type="button" data-font="xlarge" class="font-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-[#5C5248] hover:bg-[#F3ECE1] whitespace-nowrap">特大</button>
+      <div class="flex items-center gap-1.5">
+        <button
+          id="btnThemeToggle"
+          type="button"
+          aria-pressed="false"
+          aria-label="切換日間暖紙與深色夜讀模式"
+          class="theme-toggle-btn pill-idle inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold shadow-sm whitespace-nowrap"
+          style="background-color: var(--bg-card);"
+        >
+          <span id="themeToggleIcon" aria-hidden="true">🌙</span>
+          <span id="themeToggleLabel">夜讀</span>
+        </button>
+
+        <div class="flex items-center gap-0.5 rounded-xl p-0.5 shadow-sm" style="background-color: var(--bg-card); border: 1px solid var(--border-strong);" role="group" aria-label="字體大小調整">
+          <span class="hidden sm:inline text-[11px] font-semibold px-1.5 whitespace-nowrap" style="color: var(--ink-muted);">字體</span>
+          <button type="button" data-font="normal" class="font-btn active px-2 py-1 rounded-lg text-xs font-semibold whitespace-nowrap">標準</button>
+          <button type="button" data-font="large" class="font-btn px-2 py-1 rounded-lg text-xs font-semibold whitespace-nowrap" style="color: var(--ink-secondary);">放大</button>
+          <button type="button" data-font="xlarge" class="font-btn px-2 py-1 rounded-lg text-xs font-semibold whitespace-nowrap" style="color: var(--ink-secondary);">特大</button>
+        </div>
       </div>
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 pt-3.5 space-y-4">
 
-    <!-- 小工具 1：進度日曆小提示（保留外框區隔） -->
-    <section aria-label="今日應讀進度提示" class="card-warm rounded-2xl p-4 sm:p-5">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3.5 border-b border-[#EFE8DC]">
-        <div class="flex items-center gap-2.5 shrink-0">
-          <svg class="w-5 h-5 text-[#8C4A2F] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="4" width="18" height="18" rx="2.5"></rect>
-            <path d="M16 2v4M8 2v4M3 10h18"></path>
-          </svg>
-          <div>
-            <h2 class="text-sm font-bold text-[#2B2520] leading-tight whitespace-nowrap">進度日曆小提示</h2>
-            <p class="text-[11px] text-[#7D7165] whitespace-nowrap">不綁定年份，點選日期自動對照段落</p>
+    <!-- 精簡整合工具列 -->
+    <section aria-label="精簡讀經控制列" class="card-warm rounded-2xl px-3.5 py-3 sm:px-4 sm:py-3.5 space-y-2.5">
+
+      <!-- 第一列：今日進度一句覽 ＋ 日曆／時間軸收納開關 -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+          <span id="compactDayBadge" class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold whitespace-nowrap" style="background-color: var(--accent-soft); color: var(--accent);">第 1 天・1/1</span>
+          <span id="compactReadingText" class="text-sm sm:text-base font-serif-tc font-bold truncate" style="color: var(--ink-primary);">載入讀經進度中…</span>
+          <span id="compactSectionTag" class="hidden sm:inline-block text-[11px] font-medium px-2 py-0.5 rounded-md whitespace-nowrap" style="background-color: var(--sage-soft); color: var(--sage);">第 1 段</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            id="btnToggleCalendar"
+            type="button"
+            aria-expanded="false"
+            aria-controls="calendarDrawer"
+            class="drawer-btn pill-idle inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap"
+          >
+            <span>進度日曆</span>
+            <span id="calDrawerIcon" aria-hidden="true" class="text-[10px]">▾</span>
+          </button>
+          <button
+            id="btnToggleEra"
+            type="button"
+            aria-expanded="false"
+            aria-controls="eraDrawer"
+            class="drawer-btn pill-idle inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap"
+          >
+            <span id="eraBtnLabel">時期：1. 創造與列祖</span>
+            <span id="eraDrawerIcon" aria-hidden="true" class="text-[10px]">▾</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 第二列：輕量經卷切換膠囊（第一季 9 卷書） -->
+      <div class="flex flex-wrap items-center gap-1.5 pt-2" style="border-top: 1px solid var(--border-soft);" role="tablist" aria-label="快速切換經卷" id="bookTabsContainer"></div>
+
+      <!-- 收合抽屜 A：進度日曆小提示 -->
+      <div id="calendarDrawer" class="hidden pt-3 mt-1 space-y-3" style="border-top: 1px solid var(--border-main);">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="text-xs" style="color: var(--ink-muted);">不綁定年份，選擇 1–3 月任意日期自動對照進度與段落</p>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <label for="datePicker" class="sr-only">選擇參考日期</label>
+            <input id="datePicker" type="date" value="2027-01-01" class="text-xs px-2.5 py-1 rounded-lg focus:outline-none" />
+            <button id="btnToday" type="button" class="pill-idle text-xs px-2.5 py-1 rounded-lg font-medium whitespace-nowrap">系統今日</button>
+            <button id="btnDayOne" type="button" class="text-xs px-2.5 py-1 rounded-lg font-medium whitespace-nowrap" style="background-color: var(--accent); color: var(--accent-on);">第 1 天</button>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <label for="datePicker" class="sr-only">選擇參考日期</label>
-          <input
-            id="datePicker"
-            type="date"
-            value="2027-01-01"
-            class="text-xs sm:text-sm px-2.5 py-1.5 rounded-lg border border-[#DCD2C2] bg-[#FAF7F2] text-[#2B2520] focus:outline-none focus:border-[#8C4A2F]"
-          />
-          <button
-            id="btnToday"
-            type="button"
-            class="text-xs px-3 py-1.5 rounded-lg border border-[#DCD2C2] bg-white hover:bg-[#F3ECE1] text-[#5C5248] font-medium whitespace-nowrap transition-colors"
-          >
-            系統今日
-          </button>
-          <button
-            id="btnDayOne"
-            type="button"
-            class="text-xs px-3 py-1.5 rounded-lg bg-[#8C4A2F] hover:bg-[#6F3821] text-white font-medium whitespace-nowrap transition-colors"
-          >
-            第 1 天
-          </button>
+        <p id="calNoteText" class="text-xs sm:text-sm rounded-xl px-3 py-2" style="background-color: var(--bg-soft); color: var(--ink-secondary); border: 1px solid var(--border-soft);"></p>
+
+        <div>
+          <p class="text-[11px] mb-1.5" style="color: var(--ink-muted);">第一季關鍵日期快速跳轉：</p>
+          <div id="quickDays" class="flex flex-wrap gap-1.5">
+            <button type="button" data-day="1" class="day-pill active text-xs px-2.5 py-1 rounded-full border font-semibold">1/1 創世記</button>
+            <button type="button" data-day="3" class="day-pill pill-idle text-xs px-2.5 py-1 rounded-full">1/3 明日跳約伯記</button>
+            <button type="button" data-day="4" class="day-pill pill-idle text-xs px-2.5 py-1 rounded-full">1/4 約伯記</button>
+            <button type="button" data-day="15" class="day-pill pill-idle text-xs px-2.5 py-1 rounded-full">1/15 明日回創世記</button>
+            <button type="button" data-day="30" class="day-pill pill-idle text-xs px-2.5 py-1 rounded-full">1/30 出埃及記</button>
+            <button type="button" data-day="44" class="day-pill pill-idle text-xs px-2.5 py-1 rounded-full">2/13 利未記</button>
+            <button type="button" data-day="54" class="day-pill pill-idle text-xs px-2.5 py-1 rounded-full">2/23 民數記</button>
+            <button type="button" data-day="60" class="day-pill pill-idle text-xs px-2.5 py-1 rounded-full">3/1 民14+詩90</button>
+            <button type="button" data-day="70" class="day-pill pill-idle text-xs px-2.5 py-1 rounded-full">3/11 申命記</button>
+            <button type="button" data-day="81" class="day-pill pill-idle text-xs px-2.5 py-1 rounded-full">3/22 申34+詩91</button>
+            <button type="button" data-day="82" class="day-pill pill-idle text-xs px-2.5 py-1 rounded-full">3/23 約書亞記</button>
+            <button type="button" data-day="89" class="day-pill pill-idle text-xs px-2.5 py-1 rounded-full">3/30 士師記</button>
+          </div>
         </div>
       </div>
 
-      <!-- 選定日期的對應進度與段落定位 -->
-      <div class="pt-3.5 space-y-1.5">
-        <div class="flex flex-wrap items-center gap-2">
-          <span id="calDayBadge" class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#8C4A2F]/12 text-[#8C4A2F]">
-            第 1 天 / 365
-          </span>
-          <span id="calDateLabel" class="text-xs font-medium text-[#7D7165]">對應日期：1 月 1 日</span>
-          <span id="calSectionBadge" class="inline-block px-2.5 py-0.5 rounded-md text-xs font-semibold bg-[#EDF3EE] text-[#3F5B47]">
-            載入中…
-          </span>
+      <!-- 收合抽屜 B：救贖歷史時間軸位置（展開 8 階段格狀、不滑動） -->
+      <nav id="eraDrawer" aria-label="聖經歷史時期位置" class="hidden pt-3 mt-1" style="border-top: 1px solid var(--border-main);">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold" style="color: var(--ink-primary);">救贖歷史 8 大階段位置</span>
+          <span id="eraCurrentBadge" class="text-[11px] font-semibold" style="color: var(--accent);">目前：1. 創造與列祖</span>
         </div>
-        <p id="calReadingText" class="text-lg font-serif-tc font-bold text-[#2B2520]">載入中…</p>
-        <p id="calNoteText" class="text-sm text-[#5C5248]"></p>
-      </div>
-
-      <!-- 1–2 月關鍵節點快捷按鈕 -->
-      <div class="mt-3.5 pt-3 border-t border-[#F2ECE2]">
-        <p class="text-xs text-[#7D7165] mb-2">快速定位關鍵日期（也可在上方日曆任選日期）：</p>
-        <div id="quickDays" class="flex flex-wrap gap-1.5">
-          <button type="button" data-day="1" class="day-pill active text-xs px-2.5 py-1 rounded-full border border-[#8C4A2F] font-semibold">1/1 創世記</button>
-          <button type="button" data-day="3" class="day-pill text-xs px-2.5 py-1 rounded-full border border-[#DCD2C2] bg-[#FAF7F2] text-[#5C5248] hover:border-[#8C4A2F]">1/3 明日跳約伯記</button>
-          <button type="button" data-day="4" class="day-pill text-xs px-2.5 py-1 rounded-full border border-[#DCD2C2] bg-[#FAF7F2] text-[#5C5248] hover:border-[#8C4A2F]">1/4 約伯記</button>
-          <button type="button" data-day="30" class="day-pill text-xs px-2.5 py-1 rounded-full border border-[#DCD2C2] bg-[#FAF7F2] text-[#5C5248] hover:border-[#8C4A2F]">1/30 出埃及記</button>
-          <button type="button" data-day="44" class="day-pill text-xs px-2.5 py-1 rounded-full border border-[#DCD2C2] bg-[#FAF7F2] text-[#5C5248] hover:border-[#8C4A2F]">2/13 利未記</button>
-          <button type="button" data-day="54" class="day-pill text-xs px-2.5 py-1 rounded-full border border-[#DCD2C2] bg-[#FAF7F2] text-[#5C5248] hover:border-[#8C4A2F]">2/23 民數記</button>
-          <button type="button" data-day="59" class="day-pill text-xs px-2.5 py-1 rounded-full border border-[#DCD2C2] bg-[#FAF7F2] text-[#5C5248] hover:border-[#8C4A2F]">2/28 明日穿插詩90</button>
-        </div>
-      </div>
+        <ol id="eraTimelineGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></ol>
+      </nav>
     </section>
 
-    <!-- 情境觸發型「讀經助手・跳轉預告」：平常完全隱藏，僅在「即將跳轉當天」浮出 -->
-    <aside id="jumpHelperBanner" aria-label="明日跳轉讀經助手提示" class="hidden rounded-2xl bg-[#EDF3EE] border border-[#C3D5C6] p-4 sm:p-5 shadow-sm"></aside>
+    <!-- 情境觸發型「讀經助手・跳轉預告」 -->
+    <aside id="jumpHelperBanner" aria-label="明日跳轉讀經助手提示" class="hidden helper-banner rounded-2xl p-4 sm:p-5 shadow-sm"></aside>
 
-    <!-- 小工具 2：救贖歷史時間軸位置（預設展開，可收起） -->
-    <nav aria-label="聖經歷史時期位置" class="card-warm rounded-2xl p-4 sm:p-5">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-sm font-bold tracking-wide text-[#2B2520]">救贖歷史時間軸位置</span>
-          <span id="eraCurrentBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#8C4A2F]/12 text-[#8C4A2F]">目前：1. 創造與列祖</span>
-        </div>
-        <button
-          id="btnToggleEra"
-          type="button"
-          aria-expanded="true"
-          aria-controls="eraTimelineGrid"
-          class="inline-flex items-center gap-1 px-3 py-1 rounded-lg border border-[#DCD2C2] bg-[#FAF7F2] hover:bg-[#F3ECE1] text-xs font-semibold text-[#5C5248] transition-colors"
-        >
-          <span id="eraToggleLabel">收起</span>
-          <span id="eraToggleIcon" aria-hidden="true">▲</span>
-        </button>
-      </div>
-
-      <ol id="eraTimelineGrid" class="mt-3.5 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm"></ol>
-    </nav>
-
-    <!-- 月份篩選與經卷切換列（不鎖死於日期，可自由切換 1–2 月所有書卷） -->
-    <section aria-label="月份與經卷導覽" class="space-y-2.5">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="text-xs font-bold tracking-wide text-[#6F5E4F]">選擇經卷導讀（共收錄 5 卷）</span>
-        <div id="monthFilterGroup" class="inline-flex items-center gap-1 bg-white border border-[#DCD2C2] rounded-xl p-1" role="group" aria-label="月份篩選">
-          <button type="button" data-month="all" class="month-btn active px-2.5 py-1 rounded-lg text-xs font-semibold">1–2 月全部</button>
-          <button type="button" data-month="1" class="month-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-[#5C5248] hover:bg-[#F3ECE1]">1 月</button>
-          <button type="button" data-month="2" class="month-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-[#5C5248] hover:bg-[#F3ECE1]">2 月</button>
-        </div>
-      </div>
-      <div id="bookTabsContainer" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" role="tablist" aria-label="經卷切換"></div>
-    </section>
-
-    <!-- 經卷正文內容（1–5 純粹聚焦當前書卷；若為穿插經卷，於正文最末附讀經助手） -->
-    <article id="bookContent" class="pt-2 space-y-8">
-      <p class="text-sm text-[#7D7165] py-8 text-center">正在載入經卷導讀資料…</p>
+    <!-- 經卷正文內容（無外框、空間最大化） -->
+    <article id="bookContent" class="pt-1 space-y-8">
+      <p class="text-sm text-center py-12" style="color: var(--ink-muted);">正在載入經卷導讀資料…</p>
     </article>
 
     <!-- 獨立末端模塊 1：筆記・思考與小組討論 -->
@@ -239,10 +311,9 @@
     <!-- 獨立末端模塊 2：延伸影音資源 -->
     <section id="pawsonVideoModule" aria-label="延伸影音資源" class="card-warm rounded-2xl p-5 sm:p-6"></section>
 
-    <!-- 頁尾說明 -->
-    <footer class="text-center text-xs text-[#8A7E70] pt-2 pb-4 space-y-1">
+    <footer class="text-center text-xs pt-2 pb-4 space-y-1" style="color: var(--ink-muted);">
       <p>參考進度：微讀聖經（WeDevote）《365天歷史順序讀經計劃》（編號 71）</p>
-      <p>建議用手機瀏覽器開啟後點選「加入主畫面」，即可像 App 一樣每日一鍵讀經。</p>
+      <p>第一季完整收錄（1–3 月，第 1–90 天，共 9 卷書）｜右上角可隨時切換「夜讀模式」與放大字體</p>
     </footer>
 
   </main>
@@ -260,28 +331,46 @@
         "初代教會與啟示"
       ];
 
-      const MONTH_DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+      const THEME_SECTION_COLORS = {
+        parchment: ["#8C4A2F", "#B07D3C", "#6F3821", "#3F5B47"],
+        night:     ["#C47A4C", "#A8844A", "#689878", "#7A8CB0"]
+      };
 
+      const MONTH_DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
       let DAILY_PLAN = {};
       let BOOKS = {};
+
       let selectedDay = 1;
       let activeBook = "genesis";
-      let activeMonthFilter = "all";
+      let activeTheme = "parchment";
+      let isCalOpen = false;
+      let isEraOpen = false;
+
+      const themeColorMeta = document.getElementById("themeColorMeta");
+      const btnThemeToggle = document.getElementById("btnThemeToggle");
+      const themeToggleIcon = document.getElementById("themeToggleIcon");
+      const themeToggleLabel = document.getElementById("themeToggleLabel");
+
+      const compactDayBadge = document.getElementById("compactDayBadge");
+      const compactReadingText = document.getElementById("compactReadingText");
+      const compactSectionTag = document.getElementById("compactSectionTag");
+      const btnToggleCalendar = document.getElementById("btnToggleCalendar");
+      const calDrawerIcon = document.getElementById("calDrawerIcon");
+      const calendarDrawer = document.getElementById("calendarDrawer");
+      const btnToggleEra = document.getElementById("btnToggleEra");
+      const eraBtnLabel = document.getElementById("eraBtnLabel");
+      const eraDrawerIcon = document.getElementById("eraDrawerIcon");
+      const eraDrawer = document.getElementById("eraDrawer");
+      const eraCurrentBadge = document.getElementById("eraCurrentBadge");
+      const eraTimelineGrid = document.getElementById("eraTimelineGrid");
 
       const datePicker = document.getElementById("datePicker");
       const btnToday = document.getElementById("btnToday");
       const btnDayOne = document.getElementById("btnDayOne");
-      const calDayBadge = document.getElementById("calDayBadge");
-      const calDateLabel = document.getElementById("calDateLabel");
-      const calSectionBadge = document.getElementById("calSectionBadge");
-      const calReadingText = document.getElementById("calReadingText");
       const calNoteText = document.getElementById("calNoteText");
-      const jumpHelperBanner = document.getElementById("jumpHelperBanner");
       const quickDayButtons = document.querySelectorAll("#quickDays button[data-day]");
-      const monthFilterButtons = document.querySelectorAll("#monthFilterGroup button[data-month]");
+      const jumpHelperBanner = document.getElementById("jumpHelperBanner");
       const bookTabsContainer = document.getElementById("bookTabsContainer");
-      const eraCurrentBadge = document.getElementById("eraCurrentBadge");
-      const eraTimelineGrid = document.getElementById("eraTimelineGrid");
       const bookContentEl = document.getElementById("bookContent");
       const reflectionEl = document.getElementById("reflectionModule");
       const videoEl = document.getElementById("pawsonVideoModule");
@@ -301,73 +390,76 @@
         return { month: 12, day: 31 };
       }
 
-      function pad2(n) {
-        return String(n).padStart(2, "0");
+      function pad2(n) { return String(n).padStart(2, "0"); }
+
+      function applyTheme(themeKey) {
+        const valid = themeKey === "night" ? "night" : "parchment";
+        activeTheme = valid;
+        document.documentElement.setAttribute("data-theme", valid);
+        const isNight = valid === "night";
+        btnThemeToggle.setAttribute("aria-pressed", String(isNight));
+        themeToggleIcon.textContent = isNight ? "☀️" : "🌙";
+        themeToggleLabel.textContent = isNight ? "日間" : "夜讀";
+        if (themeColorMeta) {
+          themeColorMeta.setAttribute("content", isNight ? "#1B1917" : "#FAF7F2");
+        }
+        try { localStorage.setItem("church_bible_theme", valid); } catch (e) {}
+        if (Object.keys(BOOKS).length > 0) renderBookView();
       }
+
+      btnThemeToggle.addEventListener("click", function () {
+        applyTheme(activeTheme === "night" ? "parchment" : "night");
+      });
+
+      function setDrawerState(calOpen, eraOpen) {
+        isCalOpen = calOpen;
+        isEraOpen = eraOpen;
+        calendarDrawer.classList.toggle("hidden", !isCalOpen);
+        btnToggleCalendar.setAttribute("aria-expanded", String(isCalOpen));
+        btnToggleCalendar.classList.toggle("open", isCalOpen);
+        calDrawerIcon.textContent = isCalOpen ? "▴" : "▾";
+
+        eraDrawer.classList.toggle("hidden", !isEraOpen);
+        btnToggleEra.setAttribute("aria-expanded", String(isEraOpen));
+        btnToggleEra.classList.toggle("open", isEraOpen);
+        eraDrawerIcon.textContent = isEraOpen ? "▴" : "▾";
+      }
+
+      btnToggleCalendar.addEventListener("click", function () { setDrawerState(!isCalOpen, false); });
+      btnToggleEra.addEventListener("click", function () { setDrawerState(false, !isEraOpen); });
 
       function renderEraTimeline(activeEraNum) {
         const idx = Math.max(1, Math.min(8, activeEraNum || 1));
+        eraBtnLabel.textContent = `時期：${idx}. ${ERAS[idx - 1]}`;
         eraCurrentBadge.textContent = `目前：${idx}. ${ERAS[idx - 1]}`;
         eraTimelineGrid.innerHTML = ERAS.map((name, i) => {
           const stepNum = i + 1;
           if (stepNum === idx) {
             return `
-              <li class="rounded-xl px-3 py-2 bg-[#8C4A2F] border border-[#8C4A2F] text-white shadow-sm" aria-current="step">
-                <span class="block text-[11px] font-bold text-white/80">階段 ${stepNum}（目前位置）</span>
+              <li class="rounded-xl px-2.5 py-2 shadow-sm" style="background-color: var(--accent); border: 1px solid var(--accent); color: var(--accent-on);" aria-current="step">
+                <span class="block text-[10px] font-bold opacity-85">階段 ${stepNum}（目前）</span>
                 <span class="font-bold">${name}</span>
               </li>
             `;
           }
           return `
-            <li class="rounded-xl px-3 py-2 bg-[#FAF7F2] border border-[#EBE3D5] text-[#6E6358]">
-              <span class="block text-[11px] font-bold text-[#9A8D7F]">階段 ${stepNum}</span>
+            <li class="rounded-xl px-2.5 py-2" style="background-color: var(--bg-soft); border: 1px solid var(--border-main); color: var(--ink-secondary);">
+              <span class="block text-[10px] font-bold" style="color: var(--ink-muted);">階段 ${stepNum}</span>
               <span>${name}</span>
             </li>
           `;
         }).join("");
       }
 
-      function renderMonthFilterButtons() {
-        monthFilterButtons.forEach((btn) => {
-          const isMatch = btn.getAttribute("data-month") === activeMonthFilter;
-          if (isMatch) {
-            btn.classList.add("active");
-            btn.classList.remove("text-[#5C5248]", "hover:bg-[#F3ECE1]");
-          } else {
-            btn.classList.remove("active");
-            btn.classList.add("text-[#5C5248]", "hover:bg-[#F3ECE1]");
-          }
-        });
-      }
-
       function renderBookTabs() {
-        const allBooks = Object.values(BOOKS);
-        const filtered = activeMonthFilter === "all"
-          ? allBooks
-          : allBooks.filter((b) => String(b.month) === activeMonthFilter);
-
-        bookTabsContainer.className = filtered.length === 2
-          ? "grid grid-cols-2 gap-2.5"
-          : "grid grid-cols-2 sm:grid-cols-3 gap-2.5";
-
-        bookTabsContainer.innerHTML = filtered.map((b) => {
+        const list = Object.values(BOOKS);
+        bookTabsContainer.innerHTML = list.map((b) => {
           const isMatch = b.id === activeBook;
           const cls = isMatch
-            ? "book-tab active rounded-2xl border border-[#8C4A2F] px-3.5 py-2.5 text-left shadow-sm"
-            : "book-tab rounded-2xl border border-[#DCD2C2] bg-white px-3.5 py-2.5 text-left text-[#2B2520] hover:border-[#8C4A2F]";
-          const subCls = isMatch ? "block text-[11px] opacity-85" : "block text-[11px] text-[#7D7165]";
-          return `
-            <button
-              type="button"
-              role="tab"
-              aria-selected="${isMatch}"
-              data-book="${b.id}"
-              class="${cls}"
-            >
-              <span class="${subCls}">${b.tabSub || b.daysSummary}</span>
-              <span class="block text-sm sm:text-base font-serif-tc font-bold">${b.tabTitle || b.nameZh}</span>
-            </button>
-          `;
+            ? "book-pill active px-3 py-1 rounded-full text-xs font-bold border whitespace-nowrap"
+            : "book-pill pill-idle px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap";
+          const prefix = b.id === "psalms" ? "穿插・" : `${b.month}月・`;
+          return `<button type="button" role="tab" aria-selected="${isMatch}" data-book="${b.id}" class="${cls}">${prefix}${b.nameZh}</button>`;
         }).join("");
 
         bookTabsContainer.querySelectorAll("button[data-book]").forEach((tab) => {
@@ -383,17 +475,18 @@
         if (!b) return;
         const planEntry = DAILY_PLAN[String(selectedDay)];
         const currentSecIdx = (planEntry && planEntry.book === activeBook) ? planEntry.section : -1;
+        const palette = THEME_SECTION_COLORS[activeTheme] || THEME_SECTION_COLORS.parchment;
 
         renderEraTimeline(b.eraIndex || 1);
-        renderMonthFilterButtons();
         renderBookTabs();
 
         const metaHtml = b.meta.map((item, idx) => {
-          const borderCls = idx < 2 ? "pb-3 border-b border-[#EAE2D6]" : (idx === 2 ? "pb-3 border-b border-[#EAE2D6] sm:border-b-0 sm:pb-0" : "");
+          const sepStyle = idx < 3 ? "border-bottom: 1px solid var(--border-main); padding-bottom: 0.75rem;" : "";
+          const smReset = idx === 2 ? "sm:border-b-0 sm:pb-0" : "";
           return `
-            <div class="${borderCls}">
-              <dt class="text-xs font-bold tracking-wide text-[#8C4A2F] mb-0.5">${item.label}</dt>
-              <dd class="text-[#2B2520]">${item.value}</dd>
+            <div class="${smReset}" style="${sepStyle}">
+              <dt class="text-xs font-bold tracking-wide mb-0.5" style="color: var(--accent);">${item.label}</dt>
+              <dd style="color: var(--ink-primary);">${item.value}</dd>
             </div>
           `;
         }).join("");
@@ -401,38 +494,44 @@
         const bgHtml = b.background.map((p) => `<p>${p}</p>`).join("");
 
         const barHtml = b.sections.map((sec, idx) => {
-          const opacity = idx === currentSecIdx ? "opacity-100" : "opacity-80";
-          return `<div style="width: ${sec.width}%; background-color: ${sec.color};" class="${opacity}" title="${sec.tag}：${sec.title}"></div>`;
+          const col = palette[idx % palette.length];
+          const opacity = idx === currentSecIdx ? "opacity-100" : "opacity-85";
+          return `<div style="width: ${sec.width}%; background-color: ${col};" class="${opacity}" title="${sec.tag}：${sec.title}"></div>`;
         }).join("");
 
         const sectionsHtml = b.sections.map((sec, idx) => {
+          const col = palette[idx % palette.length];
           const isHere = idx === currentSecIdx;
           const hereBadge = isHere
-            ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#8C4A2F]/12 text-[#8C4A2F]">● 目前進度（第 ${selectedDay} 天）</span>`
+            ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold" style="background-color: var(--accent-soft); color: var(--accent);">● 目前進度（第 ${selectedDay} 天）</span>`
             : "";
-          const rowHighlight = isHere ? "bg-[#F6EFE4] -mx-3 px-3 rounded-xl" : "";
-
+          const rowStyle = isHere
+            ? "background-color: var(--bg-highlight); margin-left: -0.75rem; margin-right: -0.75rem; padding-left: 0.75rem; padding-right: 0.75rem; border-radius: 0.75rem;"
+            : "";
+          const borderStyle = idx > 0 ? "border-top: 1px solid var(--border-main);" : "";
           return `
-            <li class="py-4 first:pt-1 last:pb-1 ${rowHighlight}">
+            <li class="py-4 first:pt-1 last:pb-1" style="${borderStyle} ${rowStyle}">
               <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                <span class="px-2.5 py-0.5 rounded-md text-white text-xs font-bold" style="background-color: ${sec.color};">${sec.tag}</span>
-                <span class="text-xs font-semibold text-[#7D7165]">${sec.days}</span>
+                <span class="px-2.5 py-0.5 rounded-md text-white text-xs font-bold" style="background-color: ${col};">${sec.tag}</span>
+                <span class="text-xs font-semibold" style="color: var(--ink-muted);">${sec.days}</span>
                 ${hereBadge}
               </div>
-              <h4 class="text-base font-bold text-[#2B2520]">${sec.title}</h4>
-              <p class="text-base text-[#52483F] mt-1 leading-relaxed">${sec.desc}</p>
+              <h4 class="text-base font-bold" style="color: var(--ink-primary);">${sec.title}</h4>
+              <p class="text-base mt-1 leading-relaxed" style="color: var(--ink-secondary);">${sec.desc}</p>
             </li>
           `;
         }).join("");
 
         const keywordsHtml = b.keywords.map((kw, i) => {
-          const cls = i === b.keywords.length - 1 ? "bg-[#E8F0E9] text-[#3F5B47]" : "bg-[#F1E8DA] text-[#6F3821]";
-          return `<span class="px-3 py-1 rounded-full text-xs font-semibold ${cls}">${kw}</span>`;
+          const st = i === b.keywords.length - 1
+            ? "background-color: var(--sage-soft); color: var(--sage);"
+            : "background-color: var(--kw-bg); color: var(--kw-text);";
+          return `<span class="px-3 py-1 rounded-full text-xs font-semibold" style="${st}">${kw}</span>`;
         }).join("");
 
         const insightsHtml = b.insights.map((ins) => `
           <li class="flex gap-2.5">
-            <span class="text-[#8C4A2F] font-bold shrink-0">•</span>
+            <span class="font-bold shrink-0" style="color: var(--accent);">•</span>
             <span>${ins}</span>
           </li>
         `).join("");
@@ -442,14 +541,14 @@
           const h = b.interleavedHelper;
           const hBlocks = h.blocks.map((p) => `<p>${p}</p>`).join("");
           interleavedHelperHtml = `
-            <section class="pt-7 border-t border-[#E5DDD0]">
+            <section class="pt-7" style="border-top: 1px solid var(--border-main);">
               <div class="flex flex-wrap items-center gap-2.5 mb-4">
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#3F5B47] text-white text-xs font-bold">讀經助手</span>
-                <h3 class="text-lg sm:text-xl font-serif-tc font-bold text-[#263B2C]">${h.title.replace("讀經助手・", "")}</h3>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-white text-xs font-bold" style="background-color: var(--sage);">讀經助手</span>
+                <h3 class="text-lg sm:text-xl font-serif-tc font-bold" style="color: var(--ink-helper);">${h.title.replace("讀經助手・", "")}</h3>
               </div>
-              <div class="bg-[#EDF3EE] border-l-4 border-[#3F5B47] rounded-r-xl px-4 py-4 space-y-3.5 text-base text-[#2B3B2F] leading-relaxed">
+              <div class="rounded-r-xl px-4 py-4 space-y-3.5 text-base leading-relaxed" style="background-color: var(--bg-helper); border-left: 4px solid var(--sage); color: var(--ink-helper-body);">
                 ${hBlocks}
-                <p class="pt-3 border-t border-dashed border-[#B7CBB9] text-sm text-[#354B3B] leading-relaxed">${h.tip}</p>
+                <p class="pt-3 text-sm leading-relaxed" style="border-top: 1px dashed var(--border-helper); color: var(--ink-helper);">${h.tip}</p>
               </div>
             </section>
           `;
@@ -458,11 +557,11 @@
         bookContentEl.innerHTML = `
           <header class="space-y-3.5">
             <div class="relative rounded-2xl overflow-hidden shadow-sm">
-              <img src="${b.heroImg}" alt="${b.heroAlt}" loading="eager" class="w-full h-48 sm:h-64 object-cover" />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#241D18]/85 via-[#241D18]/25 to-transparent"></div>
+              <img src="${b.heroImg}" alt="${b.heroAlt}" class="w-full h-48 sm:h-60 object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#1A1512]/85 via-[#1A1512]/25 to-transparent"></div>
               <div class="absolute bottom-0 inset-x-0 p-4 sm:p-6 text-white">
                 <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                  <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#8C4A2F] text-white">${b.category}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold" style="background-color: var(--accent); color: var(--accent-on);">${b.category}</span>
                   <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-white/20 backdrop-blur-sm text-white">${b.daysSummary}</span>
                 </div>
                 <h2 class="text-2xl sm:text-3xl font-serif-tc font-bold tracking-wide">
@@ -470,115 +569,103 @@
                 </h2>
               </div>
             </div>
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6F5E4F]">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F3ECE1] text-[#6F3821] font-semibold">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md font-semibold" style="background-color: var(--bg-tint); color: var(--accent-dark);">
                 綜合經卷導讀（神學脈絡 × 歷史背景 × 牧養亮點）
               </span>
-              <a href="#pawsonVideoModule" class="text-[#8C4A2F] hover:underline font-medium">
+              <a href="#pawsonVideoModule" class="hover:underline font-medium" style="color: var(--accent);">
                 延伸影音資源（共 ${b.videos.length} 集）↓
               </a>
             </div>
-            <p class="text-base text-[#5C5248] leading-relaxed">${b.subtitle}</p>
+            <p class="text-base leading-relaxed" style="color: var(--ink-secondary);">${b.subtitle}</p>
           </header>
 
-          <section class="pt-7 border-t border-[#E5DDD0]">
+          <section class="pt-7" style="border-top: 1px solid var(--border-main);">
             <div class="flex items-center gap-2.5 mb-4">
-              <span class="w-7 h-7 rounded-full bg-[#8C4A2F] text-white text-xs font-bold inline-flex items-center justify-center shrink-0">1</span>
-              <h3 class="text-lg sm:text-xl font-serif-tc font-bold text-[#2B2520]">基本檔案</h3>
+              <span class="w-7 h-7 rounded-full text-xs font-bold inline-flex items-center justify-center shrink-0" style="background-color: var(--accent); color: var(--accent-on);">1</span>
+              <h3 class="text-lg sm:text-xl font-serif-tc font-bold" style="color: var(--ink-primary);">基本檔案</h3>
             </div>
-            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3.5 text-base">
-              ${metaHtml}
-            </dl>
+            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3.5 text-base">${metaHtml}</dl>
           </section>
 
-          <section class="pt-7 border-t border-[#E5DDD0]">
+          <section class="pt-7" style="border-top: 1px solid var(--border-main);">
             <div class="flex items-center gap-2.5 mb-4">
-              <span class="w-7 h-7 rounded-full bg-[#8C4A2F] text-white text-xs font-bold inline-flex items-center justify-center shrink-0">2</span>
-              <h3 class="text-lg sm:text-xl font-serif-tc font-bold text-[#2B2520]">一句話核心主題</h3>
+              <span class="w-7 h-7 rounded-full text-xs font-bold inline-flex items-center justify-center shrink-0" style="background-color: var(--accent); color: var(--accent-on);">2</span>
+              <h3 class="text-lg sm:text-xl font-serif-tc font-bold" style="color: var(--ink-primary);">一句話核心主題</h3>
             </div>
-            <blockquote class="border-l-4 border-[#8C4A2F] pl-4 py-1">
-              <p class="text-lg sm:text-xl font-serif-tc font-semibold text-[#2B2520] leading-relaxed">${b.themeQuote}</p>
-              <footer class="text-sm text-[#6F5E4F] mt-2">${b.themeVerse}</footer>
+            <blockquote class="pl-4 py-1" style="border-left: 4px solid var(--accent);">
+              <p class="text-lg sm:text-xl font-serif-tc font-semibold leading-relaxed" style="color: var(--ink-primary);">${b.themeQuote}</p>
+              <footer class="text-sm mt-2" style="color: var(--ink-muted);">${b.themeVerse}</footer>
             </blockquote>
           </section>
 
-          <section class="pt-7 border-t border-[#E5DDD0]">
+          <section class="pt-7" style="border-top: 1px solid var(--border-main);">
             <div class="flex items-center gap-2.5 mb-4">
-              <span class="w-7 h-7 rounded-full bg-[#8C4A2F] text-white text-xs font-bold inline-flex items-center justify-center shrink-0">3</span>
-              <h3 class="text-lg sm:text-xl font-serif-tc font-bold text-[#2B2520]">歷史背景與處境</h3>
+              <span class="w-7 h-7 rounded-full text-xs font-bold inline-flex items-center justify-center shrink-0" style="background-color: var(--accent); color: var(--accent-on);">3</span>
+              <h3 class="text-lg sm:text-xl font-serif-tc font-bold" style="color: var(--ink-primary);">歷史背景與處境</h3>
             </div>
-            <div class="space-y-4 text-base text-[#3E3730] leading-relaxed">
-              ${bgHtml}
-            </div>
+            <div class="space-y-4 text-base leading-relaxed" style="color: var(--ink-body);">${bgHtml}</div>
           </section>
 
-          <section class="pt-7 border-t border-[#E5DDD0]">
+          <section class="pt-7" style="border-top: 1px solid var(--border-main);">
             <div class="flex items-center gap-2.5 mb-4">
-              <span class="w-7 h-7 rounded-full bg-[#8C4A2F] text-white text-xs font-bold inline-flex items-center justify-center shrink-0">4</span>
-              <h3 class="text-lg sm:text-xl font-serif-tc font-bold text-[#2B2520]">全書架構（章節 × 天數對照地圖）</h3>
+              <span class="w-7 h-7 rounded-full text-xs font-bold inline-flex items-center justify-center shrink-0" style="background-color: var(--accent); color: var(--accent-on);">4</span>
+              <h3 class="text-lg sm:text-xl font-serif-tc font-bold" style="color: var(--ink-primary);">全書架構（章節 × 天數對照地圖）</h3>
             </div>
             <div class="mb-5">
-              <div class="flex w-full h-3 rounded-full overflow-hidden bg-[#EFE8DC] gap-0.5" aria-label="全書分段比例">${barHtml}</div>
-              <div class="flex justify-between text-xs text-[#7D7165] mt-1.5">
+              <div class="flex w-full h-3 rounded-full overflow-hidden gap-0.5" style="background-color: var(--bg-tint);" aria-label="全書分段比例">${barHtml}</div>
+              <div class="flex justify-between text-xs mt-1.5" style="color: var(--ink-muted);">
                 <span>${b.sections[0].tag}</span>
-                <span>點選上方日期可高亮對應段落</span>
+                <span>點選「進度日曆」可高亮對應段落</span>
                 <span>${b.sections[b.sections.length - 1].tag}</span>
               </div>
             </div>
-            <ol class="divide-y divide-[#EAE2D6]">
-              ${sectionsHtml}
-            </ol>
+            <ol>${sectionsHtml}</ol>
           </section>
 
-          <section class="pt-7 border-t border-[#E5DDD0]">
+          <section class="pt-7" style="border-top: 1px solid var(--border-main);">
             <div class="flex items-center gap-2.5 mb-4">
-              <span class="w-7 h-7 rounded-full bg-[#8C4A2F] text-white text-xs font-bold inline-flex items-center justify-center shrink-0">5</span>
-              <h3 class="text-lg sm:text-xl font-serif-tc font-bold text-[#2B2520]">閱讀重點與核心洞見</h3>
+              <span class="w-7 h-7 rounded-full text-xs font-bold inline-flex items-center justify-center shrink-0" style="background-color: var(--accent); color: var(--accent-on);">5</span>
+              <h3 class="text-lg sm:text-xl font-serif-tc font-bold" style="color: var(--ink-primary);">閱讀重點與核心洞見</h3>
             </div>
             <div class="flex flex-wrap gap-2 mb-4">${keywordsHtml}</div>
-            <ul class="space-y-3.5 text-base text-[#3E3730] leading-relaxed">${insightsHtml}</ul>
+            <ul class="space-y-3.5 text-base leading-relaxed" style="color: var(--ink-body);">${insightsHtml}</ul>
           </section>
 
           ${interleavedHelperHtml}
         `;
 
         const qHtml = b.questions.map((q, idx) => `
-          <li class="py-4 first:pt-0 last:pb-0">
-            <p class="text-base font-bold text-[#2B2520]">
-              <span class="inline-block mr-1.5 text-sm font-bold text-[#8C4A2F]">Q${idx + 1}.</span>
-              ${q.title}
+          <li class="py-4 first:pt-0 last:pb-0" style="${idx > 0 ? "border-top: 1px solid var(--border-soft);" : ""}">
+            <p class="text-base font-bold" style="color: var(--ink-primary);">
+              <span class="inline-block mr-1.5 text-sm font-bold" style="color: var(--accent);">Q${idx + 1}.</span>${q.title}
             </p>
-            <p class="text-base text-[#52483F] mt-1.5 leading-relaxed">${q.body}</p>
+            <p class="text-base mt-1.5 leading-relaxed" style="color: var(--ink-secondary);">${q.body}</p>
           </li>
         `).join("");
 
         reflectionEl.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#EFE8DC]">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4" style="border-bottom: 1px solid var(--border-soft);">
             <div class="flex items-center gap-2">
-              <svg class="w-5 h-5 text-[#8C4A2F] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <svg class="w-5 h-5 shrink-0" style="color: var(--accent);" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M8 10h8M8 14h5m-7 6h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
               </svg>
-              <h3 class="text-lg font-serif-tc font-bold text-[#2B2520]">《${b.nameZh}》筆記・思考與小組討論</h3>
+              <h3 class="text-lg font-serif-tc font-bold" style="color: var(--ink-primary);">《${b.nameZh}》筆記・思考與小組討論</h3>
             </div>
-            <span class="text-xs font-medium text-[#7D7165]">讀完本卷或小組聚會討論底本</span>
+            <span class="text-xs font-medium" style="color: var(--ink-muted);">讀完本卷或小組聚會討論底本</span>
           </div>
-          <ol class="mt-4 divide-y divide-[#EFE8DC]">${qHtml}</ol>
+          <ol class="mt-4">${qHtml}</ol>
         `;
 
-        const vHtml = b.videos.map((v) => `
-          <li class="py-3 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        const vHtml = b.videos.map((v, idx) => `
+          <li class="py-3 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5" style="${idx > 0 ? "border-top: 1px solid var(--border-soft);" : ""}">
             <div>
-              <p class="text-sm sm:text-base font-bold text-[#2B2520]">
-                <span class="text-[#8C4A2F] mr-1">${v.ep}</span>${v.title}
+              <p class="text-sm sm:text-base font-bold" style="color: var(--ink-primary);">
+                <span class="mr-1" style="color: var(--accent);">${v.ep}</span>${v.title}
               </p>
-              <p class="text-xs sm:text-sm text-[#5C5248]">${v.scope}</p>
+              <p class="text-xs sm:text-sm" style="color: var(--ink-secondary);">${v.scope}</p>
             </div>
-            <a
-              href="${v.url}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FAF7F2] hover:bg-[#8C4A2F] text-[#8C4A2F] hover:text-white border border-[#DCD2C2] hover:border-[#8C4A2F] text-xs font-bold whitespace-nowrap shrink-0 transition-colors"
-            >
+            <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="yt-btn inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-colors">
               <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
               YouTube 收看
             </a>
@@ -586,17 +673,15 @@
         `).join("");
 
         videoEl.innerHTML = `
-          <div class="pb-3.5 border-b border-[#EFE8DC]">
+          <div class="pb-3.5" style="border-bottom: 1px solid var(--border-soft);">
             <div class="flex flex-wrap items-center gap-2 mb-1">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#8C4A2F]/12 text-[#8C4A2F]">延伸影音・官方頻道</span>
-              <span class="text-xs text-[#7D7165]">大衛鮑森《舊約縱覽》GOOD TV 國際中文頻道</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold" style="background-color: var(--accent-soft); color: var(--accent);">延伸影音・官方頻道</span>
+              <span class="text-xs" style="color: var(--ink-muted);">大衛鮑森《舊約縱覽》GOOD TV 國際中文頻道</span>
             </div>
-            <h3 class="text-base sm:text-lg font-serif-tc font-bold text-[#2B2520]">
-              《${b.nameZh}》影音導讀全 ${b.videos.length} 集
-            </h3>
-            <p class="text-xs sm:text-sm text-[#5C5248] mt-0.5">想深入聆聽的弟兄姊妹可依進度分次點選，直接開啟 YouTube 播放或背景收聽。</p>
+            <h3 class="text-base sm:text-lg font-serif-tc font-bold" style="color: var(--ink-primary);">《${b.nameZh}》影音導讀全 ${b.videos.length} 集</h3>
+            <p class="text-xs sm:text-sm mt-0.5" style="color: var(--ink-secondary);">想深入聆聽的弟兄姊妹可依進度分次點選，直接開啟 YouTube 播放或背景收聽。</p>
           </div>
-          <ul class="mt-3.5 divide-y divide-[#EFE8DC]">${vHtml}</ul>
+          <ul class="mt-3.5">${vHtml}</ul>
         `;
       }
 
@@ -604,29 +689,21 @@
         const md = mdFromDayOfYear(selectedDay);
         const currentYear = (datePicker.value && datePicker.value.slice(0, 4)) || "2027";
         datePicker.value = `${currentYear}-${pad2(md.month)}-${pad2(md.day)}`;
-
-        calDayBadge.textContent = `第 ${selectedDay} 天 / 365`;
-        calDateLabel.textContent = `對應日期：${md.month} 月 ${md.day} 日`;
+        compactDayBadge.textContent = `第 ${selectedDay} 天・${md.month}/${md.day}`;
 
         const entry = DAILY_PLAN[String(selectedDay)];
         if (entry) {
-          calReadingText.textContent = entry.reading;
-          calNoteText.textContent = entry.note;
+          compactReadingText.textContent = entry.reading;
+          calNoteText.textContent = `當日重點：${entry.note}`;
 
           if (BOOKS[entry.book]) {
             const b = BOOKS[entry.book];
             const sec = b.sections[entry.section];
-            calSectionBadge.textContent = `目前位置：《${b.nameZh}》第 ${entry.section + 1} 段（${sec.tag}）`;
-            calSectionBadge.classList.remove("hidden");
-            if (syncBook) {
-              activeBook = entry.book;
-              if (activeMonthFilter !== "all" && String(b.month) !== activeMonthFilter) {
-                activeMonthFilter = String(b.month);
-              }
-            }
+            compactSectionTag.textContent = `第 ${entry.section + 1} 段（${sec.tag}）`;
+            compactSectionTag.classList.remove("hidden");
+            if (syncBook) activeBook = entry.book;
           } else {
-            calSectionBadge.textContent = "下一階段預告（目前已收錄 1–2 月 5 卷經卷）";
-            calSectionBadge.classList.remove("hidden");
+            compactSectionTag.classList.add("hidden");
           }
 
           if (entry.jumpHint) {
@@ -635,16 +712,12 @@
               <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                 <div class="space-y-1.5">
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#3F5B47] text-white">讀經助手・跳轉預告</span>
-                    <h3 class="text-sm sm:text-base font-bold text-[#263B2C]">${jh.title}</h3>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold text-white" style="background-color: var(--sage);">讀經助手・跳轉預告</span>
+                    <h3 class="text-sm sm:text-base font-bold" style="color: var(--ink-helper);">${jh.title}</h3>
                   </div>
-                  <p class="text-sm text-[#2F4134] leading-relaxed">${jh.body}</p>
+                  <p class="text-sm leading-relaxed" style="color: var(--ink-helper-body);">${jh.body}</p>
                 </div>
-                <button
-                  type="button"
-                  id="btnJumpHelperAction"
-                  class="self-start shrink-0 px-3.5 py-2 rounded-xl bg-[#3F5B47] hover:bg-[#2F4636] text-white text-xs font-bold whitespace-nowrap transition-colors"
-                >
+                <button type="button" id="btnJumpHelperAction" class="self-start shrink-0 px-3.5 py-2 rounded-xl text-white text-xs font-bold whitespace-nowrap transition-colors" style="background-color: var(--sage);">
                   ${jh.cta} →
                 </button>
               </div>
@@ -664,9 +737,9 @@
             jumpHelperBanner.innerHTML = "";
           }
         } else {
-          calReadingText.textContent = "（目前尚未載入此日進度）";
-          calNoteText.textContent = "本版本收錄第 1–59 天（1–2 月份）；點選上方日曆或下方快捷鍵即可對照。";
-          calSectionBadge.classList.add("hidden");
+          compactReadingText.textContent = "（此日進度將於下季更新）";
+          calNoteText.textContent = "目前收錄第一季第 1–90 天（1–3 月）；請選擇 1–3 月日期或點選下方快捷鍵。";
+          compactSectionTag.classList.add("hidden");
           jumpHelperBanner.classList.add("hidden");
           jumpHelperBanner.innerHTML = "";
         }
@@ -675,10 +748,10 @@
           const d = Number(btn.getAttribute("data-day"));
           if (d === selectedDay) {
             btn.classList.add("active", "font-semibold");
-            btn.classList.remove("bg-[#FAF7F2]", "text-[#5C5248]", "border-[#DCD2C2]");
+            btn.classList.remove("pill-idle");
           } else {
             btn.classList.remove("active", "font-semibold");
-            btn.classList.add("bg-[#FAF7F2]", "text-[#5C5248]", "border-[#DCD2C2]");
+            btn.classList.add("pill-idle");
           }
         });
 
@@ -712,21 +785,6 @@
         });
       });
 
-      monthFilterButtons.forEach((btn) => {
-        btn.addEventListener("click", function () {
-          activeMonthFilter = this.getAttribute("data-month");
-          const allBooks = Object.values(BOOKS);
-          if (activeMonthFilter !== "all") {
-            const match = allBooks.filter((b) => String(b.month) === activeMonthFilter);
-            if (match.length && !match.some((b) => b.id === activeBook)) {
-              activeBook = match[0].id;
-            }
-          }
-          renderBookView();
-        });
-      });
-
-      // 字體大小切換（標準 / 放大 / 特大）
       const fontButtons = document.querySelectorAll("button[data-font]");
       function applyFontScale(scale) {
         const valid = ["normal", "large", "xlarge"].includes(scale) ? scale : "normal";
@@ -735,15 +793,13 @@
           const isMatch = btn.getAttribute("data-font") === valid;
           if (isMatch) {
             btn.classList.add("active");
-            btn.classList.remove("text-[#5C5248]", "hover:bg-[#F3ECE1]");
+            btn.style.color = "";
           } else {
             btn.classList.remove("active");
-            btn.classList.add("text-[#5C5248]", "hover:bg-[#F3ECE1]");
+            btn.style.color = "var(--ink-secondary)";
           }
         });
-        try {
-          localStorage.setItem("church_bible_font_scale", valid);
-        } catch (e) {}
+        try { localStorage.setItem("church_bible_font_scale", valid); } catch (e) {}
       }
 
       fontButtons.forEach((btn) => {
@@ -753,48 +809,41 @@
       });
 
       let savedFont = "normal";
+      let savedTheme = "parchment";
       try {
         savedFont = localStorage.getItem("church_bible_font_scale") || "normal";
+        savedTheme = localStorage.getItem("church_bible_theme") || "parchment";
       } catch (e) {}
       applyFontScale(savedFont);
+      applyTheme(savedTheme);
 
-      // 救贖歷史時間軸展開／收起切換（預設展開）
-      const btnToggleEra = document.getElementById("btnToggleEra");
-      const eraToggleLabel = document.getElementById("eraToggleLabel");
-      const eraToggleIcon = document.getElementById("eraToggleIcon");
-      let isEraExpanded = true;
-
-      btnToggleEra.addEventListener("click", function () {
-        isEraExpanded = !isEraExpanded;
-        eraTimelineGrid.classList.toggle("hidden", !isEraExpanded);
-        btnToggleEra.setAttribute("aria-expanded", String(isEraExpanded));
-        eraToggleLabel.textContent = isEraExpanded ? "收起" : "展開";
-        eraToggleIcon.textContent = isEraExpanded ? "▲" : "▼";
-      });
-
-      async function init() {
-        try {
-          const [planRes, booksRes] = await Promise.all([
-            fetch("./data/plan.json"),
-            fetch("./data/books.json")
-          ]);
-          if (!planRes.ok || !booksRes.ok) {
-            throw new Error("資料檔載入失敗");
-          }
-          DAILY_PLAN = await planRes.json();
-          BOOKS = await booksRes.json();
+      Promise.all([
+        fetch("data/plan.json").then((r) => {
+          if (!r.ok) throw new Error("無法載入 data/plan.json");
+          return r.json();
+        }),
+        fetch("data/books.json").then((r) => {
+          if (!r.ok) throw new Error("無法載入 data/books.json");
+          return r.json();
+        })
+      ])
+        .then(([planData, booksData]) => {
+          DAILY_PLAN = planData;
+          BOOKS = booksData;
+          const now = new Date();
+          const todayNum = dayOfYearFromMD(now.getMonth() + 1, now.getDate());
+          selectedDay = DAILY_PLAN[String(todayNum)] ? todayNum : 1;
           renderCalendarHint(true);
-        } catch (err) {
+        })
+        .catch((err) => {
           bookContentEl.innerHTML = `
-            <div class="card-warm rounded-2xl p-5 text-sm text-[#5C5248] space-y-2">
-              <p class="font-bold text-[#8C4A2F]">無法直接以本機檔案（file://）讀取 JSON 資料</p>
-              <p>請將整個資料夾上傳到 <strong>GitHub ＋ Cloudflare Pages</strong>（或使用本機伺服器）開啟，即可正常載入 <code>data/plan.json</code> 與 <code>data/books.json</code>。</p>
+            <div class="card-warm rounded-2xl p-6 text-center space-y-2">
+              <p class="font-bold" style="color: var(--accent);">資料載入失敗</p>
+              <p class="text-sm" style="color: var(--ink-secondary);">請透過網頁伺服器或 Cloudflare Pages 網址開啟本網站（直接雙擊本機 HTML 檔案會因瀏覽器安全限制無法讀取 JSON）。</p>
+              <p class="text-xs" style="color: var(--ink-muted);">${String(err.message || err)}</p>
             </div>
           `;
-        }
-      }
-
-      init();
+        });
     })();
   </script>
 </body>
